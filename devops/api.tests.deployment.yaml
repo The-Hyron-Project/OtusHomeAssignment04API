@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: api-tests
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        { app: api }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: apitests
+          image: registry:5000/api-tests
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: allure-results
+              mountPath: /allure_report
+      volumes:
+        - name: allure-results
+          hostPath:
+            path: /allure_report
+            type: DirectoryOrCreate
+
